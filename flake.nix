@@ -26,7 +26,8 @@
     }@inputs:
     let
       system = "x86_64-linux";
-      coreModules = [
+      coreModules = nixpkgsInput: [
+        { nix.registry.nixpkgs.flake = nixpkgsInput; }
         ./configuration.nix
         ./console/fish.nix
         home-manager.nixosModules.home-manager
@@ -74,7 +75,7 @@
             {
                 nixpkgs.overlays = [nixgl.overlay];
             }
-          ] ++ coreModules ++ desktopAdditionalCore;
+          ] ++ coreModules nixpkgs ++ desktopAdditionalCore;
         };
         # MARK: Laptop configuration
         laptop = nixpkgs.lib.nixosSystem {
@@ -91,7 +92,7 @@
             {
               environment.systemPackages = [ agenix.packages.${system}.default ];
             }
-          ] ++ coreModules ++ desktopAdditionalCore;
+          ] ++ coreModules nixpkgs ++ desktopAdditionalCore;
         };
 
         # MARK: Seafile server
@@ -125,7 +126,7 @@
             ./server-setups/server-programs/seafile-program.nix
             ./networking/cloud.nix
             ./networking/wireguard.nix
-          ] ++ coreModules ++ serverAdditionalCore;
+          ] ++ coreModules nixpkgs-older ++ serverAdditionalCore;
         };
 
         # MARK: Qbittorrent server
@@ -157,7 +158,7 @@
             ./server-setups/server-programs/qbittorrent.nix
             ./networking/wireguard.nix
             ./networking/cloud.nix
-          ] ++ coreModules ++ serverAdditionalCore;
+          ] ++ coreModules nixpkgs ++ serverAdditionalCore;
         };
 
         # MARK: Radicale server
@@ -183,7 +184,7 @@
           modules = [
             ./hardware/radicale.nix
             ./server-setups/server-programs/radicale.nix
-          ] ++ coreModules ++ serverAdditionalCore;
+          ] ++ coreModules nixpkgs ++ serverAdditionalCore;
         };
 
         # MARK: Template server
@@ -205,7 +206,7 @@
           modules = [
             ./hardware/nginx.nix
             ./server-setups/server-programs/nginx.nix
-          ] ++ coreModules ++ serverAdditionalCore;
+          ] ++ coreModules nixpkgs ++ serverAdditionalCore;
         };
 
         # MARK: Template server
@@ -228,7 +229,7 @@
             ./server-setups/server-programs/arrsuite.nix
             ./user-setups/arr-users.nix
             ./networking/cloud.nix
-          ] ++ coreModules ++ serverAdditionalCore;
+          ] ++ coreModules nixpkgs ++ serverAdditionalCore;
         };
 
         # MARK: Template server
@@ -243,7 +244,7 @@
           };
           modules = [
             ./hardware/template.nix
-          ] ++ coreModules ++ serverAdditionalCore;
+          ] ++ coreModules nixpkgs ++ serverAdditionalCore;
         };
       };
     };
