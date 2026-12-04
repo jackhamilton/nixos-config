@@ -9,19 +9,19 @@
 }:
 {
   # Enable 32-bit support for Vulkan and OpenGL
-  hardware.opengl = {
+  hardware.graphics = {
     enable = true;
-    driSupport32Bit = true;
+    enable32Bit = true;
   };
 
   # Vulkan loader + 32-bit support
-  hardware.opengl.package = pkgs.mesa;
+  hardware.graphics.package = pkgs.mesa;
 
   # ─── Ensure Vulkan is in path ───
   environment.systemPackages = with pkgs; [
-    mesa              # AMD Vulkan driver (radv)
-    vulkan-loader     # libvulkan.so
-    vulkan-tools      # vulkaninfo
+    mesa # AMD Vulkan driver (radv)
+    vulkan-loader # libvulkan.so
+    vulkan-tools # vulkaninfo
   ];
 
   services.xserver.videoDrivers = [ "amdgpu" ];

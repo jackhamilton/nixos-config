@@ -7,6 +7,9 @@
     nixpkgs-older.url = "github:NixOS/nixpkgs/nixos-25.05";
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    home-config.url = "git+file:./home-manager";
+    home-config.inputs.nixpkgs.follows = "nixpkgs";
+    home-config.inputs.home-manager.follows = "home-manager";
     catppuccin.url = "github:catppuccin/nix";
     agenix.url = "github:ryantm/agenix";
     bootvine = {
@@ -22,6 +25,7 @@
       nixpkgs-unstable,
       nixpkgs-older,
       home-manager,
+      home-config,
       agenix,
       bootvine,
       catppuccin,
@@ -31,11 +35,12 @@
     }@inputs:
     let
       system = "x86_64-linux";
-      coreModules = nixpkgsInput: [
+      coreModules = nixpkgsInput: hmProfile: [
         { nix.registry.nixpkgs.flake = nixpkgsInput; }
         ./configuration.nix
         ./console/fish.nix
         home-manager.nixosModules.home-manager
+        home-config.nixosModules.${hmProfile}
         agenix.nixosModules.default
       ];
       desktopAdditionalCore = [
@@ -79,12 +84,14 @@
             ./programs/kdeconnect.nix
             ./networking/ssh-client-key.nix
             {
-                environment.systemPackages = [ agenix.packages.${system}.default ];
+              environment.systemPackages = [ agenix.packages.${system}.default ];
             }
             {
-                nixpkgs.overlays = [nixgl.overlay];
+              nixpkgs.overlays = [ nixgl.overlay ];
             }
-          ] ++ coreModules nixpkgs ++ desktopAdditionalCore;
+          ]
+          ++ coreModules nixpkgs "desktop"
+          ++ desktopAdditionalCore;
         };
         # MARK: Laptop configuration
         laptop = nixpkgs.lib.nixosSystem {
@@ -96,16 +103,18 @@
           }; # lets modules access inputs if needed
           modules = [
             ./hardware/laptop.nix
-	        ./host-specific/colemak.nix
+            ./host-specific/colemak.nix
             ./networking/ssh-client-key.nix
             {
               environment.systemPackages = [ agenix.packages.${system}.default ];
             }
-          ] ++ coreModules nixpkgs ++ desktopAdditionalCore;
+          ]
+          ++ coreModules nixpkgs "laptop"
+          ++ desktopAdditionalCore;
         };
 
         # MARK: Seafile server
-        seafile = nixpkgs-older.lib.nixosSystem {
+        seafile = nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = {
             inherit inputs;
@@ -131,11 +140,22 @@
             gid = "seafile";
           };
           modules = [
+            (
+              { ... }@moduleArgs:
+              (import "${nixpkgs-older}/nixos/modules/services/networking/seafile.nix") (
+                moduleArgs
+                // {
+                  pkgs = nixpkgs-older.legacyPackages.${system};
+                }
+              )
+            )
             ./hardware/seafile.nix
             ./server-setups/server-programs/seafile-program.nix
             ./networking/cloud.nix
             ./networking/wireguard.nix
-          ] ++ coreModules nixpkgs-older ++ serverAdditionalCore;
+          ]
+          ++ coreModules nixpkgs "server"
+          ++ serverAdditionalCore;
         };
 
         # MARK: Qbittorrent server
@@ -167,7 +187,9 @@
             ./server-setups/server-programs/qbittorrent.nix
             ./networking/wireguard.nix
             ./networking/cloud.nix
-          ] ++ coreModules nixpkgs ++ serverAdditionalCore;
+          ]
+          ++ coreModules nixpkgs "server"
+          ++ serverAdditionalCore;
         };
 
         # MARK: Radicale server
@@ -193,7 +215,9 @@
           modules = [
             ./hardware/radicale.nix
             ./server-setups/server-programs/radicale.nix
-          ] ++ coreModules nixpkgs ++ serverAdditionalCore;
+          ]
+          ++ coreModules nixpkgs "server"
+          ++ serverAdditionalCore;
         };
 
         # MARK: Template server
@@ -204,18 +228,20 @@
             hostname = "nginx";
             ip_address = "192.168.1.15";
             allowedUDPPorts = [
-                80
-                443
+              80
+              443
             ];
             allowedTCPPorts = [
-                80
-                443
+              80
+              443
             ];
           };
           modules = [
             ./hardware/nginx.nix
             ./server-setups/server-programs/nginx.nix
-          ] ++ coreModules nixpkgs ++ serverAdditionalCore;
+          ]
+          ++ coreModules nixpkgs "server"
+          ++ serverAdditionalCore;
         };
 
         # MARK: Template server
@@ -229,8 +255,8 @@
             gid = "media";
             media_mountpoint = "";
             home_dir = "/home/radarr";
-            allowedUDPPorts = [];
-            allowedTCPPorts = [];
+            allowedUDPPorts = [ ];
+            allowedTCPPorts = [ ];
           };
           modules = [
             ./hardware/arrsuite.nix
@@ -238,7 +264,9 @@
             ./server-setups/server-programs/arrsuite.nix
             ./user-setups/arr-users.nix
             ./networking/cloud.nix
-          ] ++ coreModules nixpkgs ++ serverAdditionalCore;
+          ]
+          ++ coreModules nixpkgs "server"
+          ++ serverAdditionalCore;
         };
 
         # MARK: Template server
@@ -248,12 +276,14 @@
             inherit inputs;
             hostname = "template";
             ip_address = "192.168.1.99";
-            allowedUDPPorts = [];
-            allowedTCPPorts = [];
+            allowedUDPPorts = [ ];
+            allowedTCPPorts = [ ];
           };
           modules = [
             ./hardware/template.nix
-          ] ++ coreModules nixpkgs ++ serverAdditionalCore;
+          ]
+          ++ coreModules nixpkgs "server"
+          ++ serverAdditionalCore;
         };
       };
     };

@@ -1,94 +1,62 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
-    services.seerr = {
-        enable = true;
-        openFirewall = true;
-    };
+  services.seerr = {
+    enable = true;
+    openFirewall = true;
+  };
 
-    environment.systemPackages = with pkgs; [
-        prowlarr
-            radarr
-            lidarr
-            sonarr
-            readarr
-    ];
+  services.prowlarr = {
+    enable = true;
+    openFirewall = true;
+    dataDir = "/var/lib/prowlarr";
+  };
 
-    systemd.services."prowlarr" = {
-        enable = true;
-        description = "Prowlarr service";
-        path = [ pkgs.prowlarr pkgs.sqlite pkgs.curl ];
-        wantedBy = [ "multi-user.target" ];
-        after = [ "network.target" ];
-        serviceConfig = {
-            ExecStart = "${pkgs.prowlarr}/bin/Prowlarr -nobrowser -data=/var/lib/prowlarr/";
-            Type = "simple";
-            User = "prowlarr";
+  services.radarr = {
+    enable = true;
+    openFirewall = true;
+    dataDir = "/var/lib/radarr";
+    group = "media";
+  };
+
+  services.sonarr = {
+    enable = true;
+    openFirewall = true;
+    dataDir = "/var/lib/sonarr";
+    group = "media";
+  };
+
+  services.lidarr = {
+    enable = true;
+    openFirewall = true;
+    dataDir = "/var/lib/lidarr";
+    group = "media";
+  };
+
+  services.readarr = {
+    enable = true;
+    openFirewall = true;
+    dataDir = "/var/lib/readarr";
+    group = "media";
+  };
+
+  systemd.services = {
+    radarr.serviceConfig.UMask = lib.mkForce "0002";
+    sonarr.serviceConfig.UMask = lib.mkForce "0002";
+    lidarr.serviceConfig.UMask = lib.mkForce "0002";
+    readarr.serviceConfig.UMask = lib.mkForce "0002";
+  };
+
+  services.nginx = {
+    enable = true;
+    virtualHosts = {
+      "192.168.1.17" = {
+        locations = {
+          "/prowlarr/" = {
+            proxyPass = "http://127.0.0.1:9696";
+            recommendedProxySettings = true;
+          };
         };
+      };
     };
-
-    systemd.services."radarr" = {
-        enable = true;
-        description = "Radarr service";
-        path = [ pkgs.radarr pkgs.sqlite pkgs.curl ];
-        wantedBy = [ "multi-user.target" ];
-        after = [ "network.target" ];
-        serviceConfig = {
-            ExecStart = "${pkgs.radarr}/bin/Radarr -nobrowser -data=/var/lib/radarr/";
-            Type = "simple";
-            User = "radarr";
-        };
-    };
-
-    systemd.services."sonarr" = {
-        enable = true;
-        description = "Sonarr service";
-        path = [ pkgs.sonarr pkgs.sqlite pkgs.curl pkgs.wget ];
-        wantedBy = [ "multi-user.target" ];
-        after = [ "network.target" ];
-        serviceConfig = {
-            ExecStart = "${pkgs.sonarr}/bin/NzbDrone -nobrowser -data=/var/lib/sonarr/";
-            Type = "simple";
-            User = "sonarr";
-        };
-    };
-
-    systemd.services."lidarr" = {
-        enable = true;
-        description = "Lidarr service";
-        path = [ pkgs.lidarr pkgs.sqlite pkgs.curl ];
-        wantedBy = [ "multi-user.target" ];
-        after = [ "network.target" ];
-        serviceConfig = {
-            ExecStart = "${pkgs.lidarr}/bin/Lidarr -nobrowser -data=/var/lib/lidarr/";
-            Type = "simple";
-            User = "lidarr";
-        };
-    };
-
-    systemd.services."readarr" = {
-        enable = true;
-        description = "Readarr service";
-        path = [ pkgs.readarr pkgs.sqlite pkgs.curl ];
-        wantedBy = [ "multi-user.target" ];
-        after = [ "network.target" ];
-        serviceConfig = {
-            ExecStart = "${pkgs.readarr}/bin/Readarr -nobrowser -data=/var/lib/readarr/";
-            Type = "simple";
-            User = "readarr";
-        };
-    };
-
-    services.nginx = {
-        enable = true;
-        virtualHosts = {
-            "192.168.1.17" = {
-                locations = {
-                    "/prowlarr/" = {
-                        proxyPass = "http://127.0.0.1:9696";
-                        recommendedProxySettings = true;
-                    };
-                };
-            };
-        };
-    };
+  };
 }

@@ -9,12 +9,11 @@
 }:
 {
   environment.systemPackages = [
-    pkgs.xorg.xkeyboardconfig
+    pkgs.xkeyboard-config
   ];
   systemd.tmpfiles.rules = [
     "L+ /usr/share/X11/xkb - - - - /run/current-system/sw/share/X11/xkb"
   ];
-
 
   # Select internationalisation properties.
   i18n = {
