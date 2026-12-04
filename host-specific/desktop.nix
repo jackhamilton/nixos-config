@@ -7,7 +7,7 @@
 }:
 {
     environment.systemPackages = with pkgs; [
-        nixgl.nixGLIntel
+        # nixgl.nixGLIntel
         pkgs.qmk-udev-rules
    ];
 

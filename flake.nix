@@ -39,6 +39,7 @@
         agenix.nixosModules.default
       ];
       desktopAdditionalCore = [
+        ./nix/lix.nix
         bootvine.nixosModules.default
         ./boot.nix
         ./console/console.nix
