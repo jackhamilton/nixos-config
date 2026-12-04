@@ -51,6 +51,7 @@
         ./boot.nix
         ./console/console.nix
         ./services.nix
+        ./services/firmware-updates.nix
         ./user-setups/jack.nix
         ./networking/desktop.nix
         ./host-specific/desktop.nix
@@ -103,6 +104,7 @@
           }; # lets modules access inputs if needed
           modules = [
             ./hardware/laptop.nix
+            ./host-specific/laptop.nix
             ./networking/ssh-client-key.nix
             {
               environment.systemPackages = [ agenix.packages.${system}.default ];
