@@ -7,7 +7,7 @@
     nixpkgs-older.url = "github:NixOS/nixpkgs/nixos-25.05";
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
-    home-config.url = "git+file:./home-manager";
+    home-config.url = "github:jackhamilton/home-manager/main";
     home-config.inputs.nixpkgs.follows = "nixpkgs";
     home-config.inputs.home-manager.follows = "home-manager";
     catppuccin.url = "github:catppuccin/nix";
