@@ -39,6 +39,7 @@
         agenix.nixosModules.default
       ];
       desktopAdditionalCore = [
+        ./nix/garbage-collection.nix
         ./networking/ssh.nix
         ./nix/lix.nix
         bootvine.nixosModules.default
