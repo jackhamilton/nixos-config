@@ -103,7 +103,6 @@
           }; # lets modules access inputs if needed
           modules = [
             ./hardware/laptop.nix
-            ./host-specific/colemak.nix
             ./networking/ssh-client-key.nix
             {
               environment.systemPackages = [ agenix.packages.${system}.default ];
