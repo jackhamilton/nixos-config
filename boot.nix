@@ -39,6 +39,7 @@ in
   boot.loader = {
     efi.canTouchEfiVariables = true;
     systemd-boot.enable = true;
+    systemd-boot.configurationLimit = 2;
   };
 
   # Hyprland setup
