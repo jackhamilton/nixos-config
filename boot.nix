@@ -6,15 +6,34 @@
   ...
 }:
 let
-  astronautSakura = pkgs.sddm-astronaut.override {
-    embeddedTheme = "pixel_sakura";
+  astronautThemes = [
+    "astronaut"
+    "black_hole"
+    "cyberpunk"
+    "hyprland_kath"
+    "jake_the_dog"
+    "japanese_aesthetic"
+    "pixel_sakura"
+    "pixel_sakura_static"
+    "post-apocalyptic_hacker"
+    "purple_leaves"
+  ];
+  astronautTheme = builtins.elemAt astronautThemes (
+    builtins.sub builtins.currentTime (
+      builtins.mul
+        (builtins.div builtins.currentTime (builtins.length astronautThemes))
+        (builtins.length astronautThemes)
+    )
+  );
+  sddmAstronaut = pkgs.sddm-astronaut.override {
+    embeddedTheme = astronautTheme;
   };
 in
 {
   services.bootvine.enable = true;
 
   environment.systemPackages = with pkgs; [
-    astronautSakura
+    sddmAstronaut
     ghostty
   ];
   boot.loader = {

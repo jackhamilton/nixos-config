@@ -77,7 +77,7 @@
             media_mountpoint = "";
             home_dir = "/home/jack";
             uid = "1000";
-            gid = "1000";
+            gid = "100";
           }; # lets modules access inputs if needed
           modules = [
             ./hardware/desktop.nix
