@@ -11,6 +11,8 @@ let
   };
 in
 {
+  services.bootvine.enable = true;
+
   environment.systemPackages = with pkgs; [
     astronautSakura
     ghostty

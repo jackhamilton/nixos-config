@@ -2,13 +2,17 @@
   description = "NixOS configuration (flake)";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-older.url = "github:NixOS/nixpkgs/nixos-25.05";
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     catppuccin.url = "github:catppuccin/nix";
     agenix.url = "github:ryantm/agenix";
+    bootvine = {
+      url = "git+https://codeberg.org/wvhulle/bootvine";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     clipboard-sync.url = "github:dnut/clipboard-sync";
     nixgl.url = "github:guibou/nixGL";
   };
@@ -19,6 +23,7 @@
       nixpkgs-older,
       home-manager,
       agenix,
+      bootvine,
       catppuccin,
       clipboard-sync,
       nixgl,
@@ -34,6 +39,7 @@
         agenix.nixosModules.default
       ];
       desktopAdditionalCore = [
+        bootvine.nixosModules.default
         ./boot.nix
         ./console/console.nix
         ./services.nix
