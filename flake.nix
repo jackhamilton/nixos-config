@@ -16,7 +16,6 @@
       url = "git+https://codeberg.org/wvhulle/bootvine";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    clipboard-sync.url = "github:dnut/clipboard-sync";
     nixgl.url = "github:guibou/nixGL";
   };
   outputs =
@@ -29,7 +28,6 @@
       agenix,
       bootvine,
       catppuccin,
-      clipboard-sync,
       nixgl,
       ...
     }@inputs:
@@ -59,7 +57,6 @@
         ./host-specific/graphics-drivers.nix
         ./theme/theme.nix
         catppuccin.nixosModules.catppuccin
-        clipboard-sync.nixosModules.default
       ];
       serverAdditionalCore = [
         ./networking/server.nix
