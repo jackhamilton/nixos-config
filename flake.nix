@@ -78,6 +78,7 @@
           }; # lets modules access inputs if needed
           modules = [
             ./hardware/desktop.nix
+            ./host-specific/desktop-printer.nix
             ./networking/cloud.nix
             ./programs/kdeconnect.nix
             ./networking/ssh-client-key.nix

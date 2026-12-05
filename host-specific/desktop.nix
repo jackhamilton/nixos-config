@@ -33,16 +33,6 @@
     rocmPackages.clr
   ];
 
-  services.printing.drivers = [ pkgs.brlaser ];
-
-  services.printing = {
-    enable = true;
-    # Allow root AND members of the 'wheel' group to admin printers
-    extraConf = ''
-      SystemGroup wheel root
-    '';
-  };
-
   systemd.services.flatpak-repo = {
     wantedBy = [ "multi-user.target" ];
     path = [ pkgs.flatpak ];
