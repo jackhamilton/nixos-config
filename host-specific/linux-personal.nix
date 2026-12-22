@@ -11,6 +11,10 @@
     pkgs.qmk-udev-rules
   ];
 
+  # The pinned home-config still declares this bridge. Linux passkeys use the browser extension.
+  home-manager.users.jack.home.file.".config/discord/NativeMessagingHosts/com.8bit.bitwarden.json".enable =
+    false;
+
   programs.steam.enable = true;
   programs.appimage = {
     enable = true;

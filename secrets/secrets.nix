@@ -5,7 +5,8 @@ let
   arrsuite = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAIRXh+yp3z2HZrB4nfDEeH02k21EgUo1LlW+5y7EoUZ";
   nginx = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE63bNegHuIbCx2oeF/98fYL3IhfXR7auX2YduYi/ngo";
   desktop = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMdPAEDu+rWyp3Ffq6EdLjU7OUVCGPr/tOvz4E6Bpkpg";
-  systems = [ laptop qbittorrent seafile arrsuite desktop ];
+  laptop-old = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMfVyUli9cll2BTHAAB8v2pHb3RvI5ycATRIb2YV8Mm6";
+  systems = [ laptop qbittorrent seafile arrsuite desktop laptop-old ];
 in
 {
   "media-password.age" = {
@@ -13,7 +14,7 @@ in
     armor = true;
   };
   "ssh-client-nixos-laptop.age" = {
-    publicKeys = [ laptop ];
+    publicKeys = [ laptop laptop-old ];
   };
   "ssh-client-nixos-desktop.age" = {
     publicKeys = [ desktop ];

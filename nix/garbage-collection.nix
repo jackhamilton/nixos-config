@@ -1,4 +1,5 @@
 {
+  # Not needed with nh clean's default implementations
   nix.gc = {
     automatic = true;
     dates = "weekly";

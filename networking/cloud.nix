@@ -3,7 +3,7 @@
         lib,
         pkgs,
         modulesPath,
-        media_mountpoint,
+        media_mount_subfolder,
         home_dir,
         uid,
         gid,
@@ -22,7 +22,7 @@
 
     fileSystems = {
         "/media/share" = {
-            device = "//192.168.1.11/jack/${media_mountpoint}";
+            device = "//192.168.1.11/jack/${media_mount_subfolder}";
             fsType = "cifs";
             options = [
                 "credentials=/etc/cifs-credentials/media-share"
