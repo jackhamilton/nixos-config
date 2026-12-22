@@ -41,21 +41,22 @@
         home-config.nixosModules.${hmProfile}
         agenix.nixosModules.default
       ];
-      desktopAdditionalCore = [
-        ./nix/garbage-collection.nix
+      nixAdditionalCore = [
+        # superceded by nh?
+        # ./nix/garbage-collection.nix
+        ./user-setups/jack.nix
         ./networking/ssh.nix
+        ./networking/linux-personal.nix
+        ./host-specific/linux-personal.nix
         ./nix/lix.nix
-        bootvine.nixosModules.default
         ./boot.nix
         ./console/console.nix
         ./services.nix
         ./services/firmware-updates.nix
-        ./user-setups/jack.nix
-        ./networking/desktop.nix
-        ./host-specific/desktop.nix
         ./audio.nix
-        ./host-specific/graphics-drivers.nix
         ./theme/theme.nix
+        ./nix/home-manager-program.nix
+        bootvine.nixosModules.default
         catppuccin.nixosModules.catppuccin
       ];
       serverAdditionalCore = [
@@ -71,7 +72,7 @@
             inherit inputs;
             inherit system;
             hostname = "nixos-desktop";
-            media_mountpoint = "";
+            media_mount_subfolder = "";
             home_dir = "/home/jack";
             uid = "1000";
             gid = "100";
@@ -82,6 +83,7 @@
             ./networking/cloud.nix
             ./programs/kdeconnect.nix
             ./networking/ssh-client-key.nix
+            ./host-specific/graphics-drivers.nix
             {
               environment.systemPackages = [ agenix.packages.${system}.default ];
             }
@@ -90,7 +92,7 @@
             }
           ]
           ++ coreModules nixpkgs "desktop"
-          ++ desktopAdditionalCore;
+          ++ nixAdditionalCore;
         };
         # MARK: Laptop configuration
         laptop = nixpkgs.lib.nixosSystem {
@@ -109,7 +111,7 @@
             }
           ]
           ++ coreModules nixpkgs "laptop"
-          ++ desktopAdditionalCore;
+          ++ nixAdditionalCore;
         };
 
         # MARK: Seafile server
@@ -133,7 +135,7 @@
               80
               443
             ];
-            media_mountpoint = "seafile";
+            media_mount_subfolder = "seafile";
             home_dir = "/home/seafile";
             uid = "seafile";
             gid = "seafile";
@@ -164,7 +166,7 @@
             inherit inputs;
             hostname = "qBittorrent";
             ip_address = "192.168.1.19";
-            media_mountpoint = "";
+            media_mount_subfolder = "";
             home_dir = "/home/qbittorrent";
             uid = "1000";
             gid = "1000";
@@ -252,7 +254,7 @@
             ip_address = "192.168.1.17";
             uid = "1000";
             gid = "media";
-            media_mountpoint = "";
+            media_mount_subfolder = "";
             home_dir = "/home/radarr";
             allowedUDPPorts = [ ];
             allowedTCPPorts = [ ];
