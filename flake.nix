@@ -39,6 +39,17 @@
         ./console/fish.nix
         home-manager.nixosModules.home-manager
         home-config.nixosModules.${hmProfile}
+        {
+          home-manager.sharedModules = [
+            ({ lib, ... }: {
+              # The pinned home-config still imports the chezmoi activation module.
+              disabledModules = [ "${home-config}/repos.nix" ];
+              options.home.packages = lib.mkOption {
+                apply = builtins.filter (pkg: lib.getName pkg != "chezmoi");
+              };
+            })
+          ];
+        }
         agenix.nixosModules.default
       ];
       nixAdditionalCore = [
